@@ -73,7 +73,8 @@ body{min-height:100vh;display:flex;flex-direction:column;color:var(--azul);
 .btn{appearance:none;border:0;background:var(--gelo);color:var(--azul);font:inherit;font-weight:600;height:var(--h);padding:0 18px;border-radius:999px;
   cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);white-space:nowrap;
   transition:transform 160ms var(--ease),background-color 160ms}
-.btn.primary,.btn[aria-pressed=true]{background:var(--grad);color:var(--branco)}
+.btn.primary{background:var(--grad);color:var(--branco)}
+.btn[aria-pressed=true]{background:var(--tint-16);box-shadow:inset 0 0 0 1.5px var(--verde-medio)}
 .btn.sm{height:36px;padding:0 var(--s3);font-size:14px}
 .btn:active:not(:disabled){transform:scale(.97)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -99,14 +100,6 @@ input[type=range]:active::-webkit-slider-thumb{scale:calc(1 + .15 * var(--mv))}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--branco);border:0;box-shadow:var(--pino);transition:scale 140ms var(--ease)}
 input[type=range]:active::-moz-range-thumb{scale:calc(1 + .15 * var(--mv))}
 input[type=range]:disabled{opacity:.45;cursor:not-allowed}
-label.chk{flex-direction:row;align-items:center;gap:var(--s3);color:var(--azul);font-size:15px;cursor:pointer}
-label.chk input{appearance:none;-webkit-appearance:none;width:22px;height:22px;flex:none;border-radius:7px;background:var(--gelo);display:grid;place-content:center;cursor:pointer;transition:background-color 160ms}
-label.chk input::after{content:"";width:14px;height:14px;background:var(--branco);transform:scale(0);transition:transform 160ms var(--ease);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat}
-label.chk input:checked{background:var(--grad)}
-label.chk input:checked::after{transform:scale(1)}
-.tpanel label.chk input:not(:checked){background:var(--branco)}
 .hint{font-size:13.5px;color:var(--apoio)}
 .meta{font-size:14px;color:var(--apoio)}
 .name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -248,13 +241,26 @@ label.chk input:checked::after{transform:scale(1)}
 .tgrid .btn{width:100%;min-width:0;padding:0 var(--s2)}
 @container (max-width:600px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.prevbtn{grid-column:1 / -1}}
 .tool[aria-expanded=true]{background:var(--azul-claro)}
-.tool[data-on=true]{background:var(--tint-26)}
-.tpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s4);padding:var(--s4);background:var(--gelo);border-radius:20px}
-.tpanel .chips,.tpanel .hint,.tpanel .chk{grid-column:1/-1}
+.tool[data-on=true]{background:var(--tint-16);box-shadow:inset 0 0 0 1.5px var(--verde-medio)}
+.tpanel{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s5);padding:var(--s4);background:var(--gelo);border-radius:20px}
+.tpanel>label{flex:1 1 220px;min-width:0;max-width:420px}
+.tpanel>.hint{flex:1 1 100%;margin:0}
 .tpanel select,.tpanel input[type=text]{background-color:var(--branco)}
-.tpanel .btn{background:var(--branco)}
-.tpanel .btn[aria-pressed=true]{background:var(--grad);color:var(--branco)}
-.chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.tset{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.tbtn{appearance:none;border:0;font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:104px;height:84px;padding:8px;border-radius:16px;background:var(--branco);color:var(--azul);font-size:13px;font-weight:600;line-height:1.15;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 1px var(--linha);transition:transform 160ms var(--ease),background-color 160ms,color 160ms}
+.tbtn svg{width:24px;height:24px;flex:none}
+.tbtn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tbtn[aria-pressed=true],.tbtn:has(input:checked){background:var(--tint-16);box-shadow:inset 0 0 0 1.5px var(--verde-medio)}
+.tbtn:has(input:focus-visible){outline:2px solid var(--azul);outline-offset:2px}
+.tbtn:active:not(:disabled){transform:scale(.97)}
+.tbtn:disabled,.tbtn:has(input:disabled){opacity:.45;cursor:not-allowed}
+.tbtn.num{height:64px;font-size:18px;font-weight:700}
+@container (max-width:600px){
+  .tpanel>label{flex:1 1 100%;max-width:none}
+  .tset{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tbtn{width:auto;height:76px}
+  .tbtn.num{height:56px}
+}
 .tgrid .prevbtn{grid-column:1 / -1;justify-self:center;width:min(100%,320px)}
 .prevhint{text-align:center;margin:0}
 
@@ -328,6 +334,7 @@ body.dragging .home .drop,body.dragging .work-drop{background:var(--tint-16);box
 /* efeitos de passar o mouse: só para quem usa mouse (no toque eles "grudam") */
 @media (hover:hover){
   .btn:hover{background:var(--azul-claro)}
+  .btn[aria-pressed=true]:hover{background:var(--tint-26)}
   .btn.primary:hover{background:var(--grad-hover)}
   .btn.ghost:hover{background:none;text-decoration-thickness:2px}
   .tab:hover{background:var(--gelo)}
@@ -335,8 +342,8 @@ body.dragging .home .drop,body.dragging .work-drop{background:var(--tint-16);box
   .drop:hover{background:var(--tint-6)}
   .item:hover{background:var(--gelo)}
   .item:hover .thumb{background:var(--azul-claro)}
-  .tpanel .btn:hover{background:var(--azul-claro)}
-  .tpanel .btn[aria-pressed=true]:hover{background:var(--grad-hover)}
+  .tbtn:hover:not(:disabled){background:var(--azul-claro)}
+  .tbtn[aria-pressed=true]:hover:not(:disabled),.tbtn:has(input:checked):hover{background:var(--tint-26)}
 }
 
 /* ---------- vidro: só onde algo passa por trás (navegação e janelas) ---------- */
@@ -589,7 +596,7 @@ const CONTROLS = {
       <input type="range" min="10" max="100" value="${opts.image.q}" data-k="q"></label>
     <label>Largura máxima
       <select data-k="w">${sel('w',0,[[0,'Original'],[3840,'3840 px'],[1920,'1920 px'],[1280,'1280 px'],[800,'800 px']])}</select></label>
-    <p class="hint">A qualidade vale só para JPEG e WebP. Para reduzir um PNG, diminua a largura.</p>`,
+    <p class="hint">A qualidade vale para JPEG, WebP e GIF. Para reduzir um PNG, diminua a largura. GIFs animados, ao manter o original, continuam animados e com a transparência.</p>`,
   audio:()=>`
     <label>Formato de saída
       <select data-k="fmt">${sel('fmt',0,[['mp3','MP3'],['opus','Opus (WebM, bem leve)'],['wav','WAV (sem compressão)']].filter(([v])=>okFmt(v)))}</select></label>
@@ -732,7 +739,7 @@ async function estAudio(){
 }
 function estImage(){
   const el = $('#estimate'), list = items.image, tok = estTok;
-  if(estDone(list)){ el.hidden = true; return; }
+  if(estDone(list) || (opts.image.fmt==='keep' && list.some(i=>i.file.type==='image/gif'))){ el.hidden = true; return; }
   el.hidden = false; el.textContent = 'Calculando tamanho…';
   estTimer = setTimeout(async () => {
     try{
@@ -1004,8 +1011,50 @@ async function doVideo(it, ov){
   } finally { URL.revokeObjectURL(url); }
 }
 
+async function doGifImage(it){
+  const o = opts.image, f = it.file, KEY = [255,0,255];
+  if(typeof ImageDecoder==='undefined') throw new Error('Este navegador não consegue ler os quadros do GIF. Use o Chrome ou o Edge.');
+  if(typeof GIF==='undefined') throw new Error('A ferramenta de GIF não carregou. Verifique a internet e recarregue a página.');
+  const buf = await f.arrayBuffer();
+  let hasT = false;   // o primeiro quadro tem partes transparentes?
+  const dec = new ImageDecoder({data:buf, type:'image/gif'});
+  try{
+    await dec.tracks.ready;
+    const n = dec.tracks.selectedTrack.frameCount;
+    if(n>600) throw new Error('GIF longo demais (máx. 600 quadros).');
+    let gif=null, c, g, w=0, h=0;
+    for(let i=0;i<n;i++){
+      const {image} = await dec.decode({frameIndex:i});
+      if(!gif){
+        w = image.displayWidth; h = image.displayHeight;
+        if(o.w && w>o.w){ h = Math.round(h*o.w/w); w = o.w; }
+        c = document.createElement('canvas'); c.width = w; c.height = h; g = c.getContext('2d',{willReadFrequently:true});
+        g.drawImage(image,0,0,w,h);
+        { const a = g.getImageData(0,0,w,h).data; for(let p=3;p<a.length;p+=4) if(a[p]<128){ hasT = true; break; } }
+        gif = new GIF({workers:2, quality:Math.max(1,Math.round(30-o.q*0.27)), width:w, height:h, workerScript:await getGifWorker(), transparent: hasT ? 0xFF00FF : null});
+      }
+      g.clearRect(0,0,w,h); g.drawImage(image,0,0,w,h);
+      const delay = Math.max(20, Math.round((image.duration||100000)/1000)); image.close();
+      if(hasT){
+        const d = g.getImageData(0,0,w,h), a = d.data;
+        for(let p=0;p<a.length;p+=4){
+          if(a[p+3]<128){ a[p]=KEY[0]; a[p+1]=KEY[1]; a[p+2]=KEY[2]; }
+          else if(a[p]===KEY[0] && a[p+1]===KEY[1] && a[p+2]===KEY[2]) a[p+2]=254;
+          a[p+3]=255;
+        }
+        g.putImageData(d,0,0);
+      }
+      gif.addFrame(g,{copy:true, delay, dispose: hasT ? 2 : -1});
+      setProg(it,.5*(i+1)/n);
+    }
+    const blob = await new Promise(r=>{ gif.on('progress',p=>setProg(it,.5+.5*p)); gif.on('finished',r); gif.render(); });
+    return {blob, ext:'gif'};
+  } finally { dec.close(); }
+}
+
 async function doImage(it){
   const o = opts.image, f = it.file;
+  if(f.type==='image/gif' && o.fmt==='keep') return doGifImage(it);
   let type = {keep:null, webp:'image/webp', jpeg:'image/jpeg', png:'image/png'}[o.fmt];
   if(!type) type = ['image/jpeg','image/png','image/webp'].includes(f.type) ? f.type : 'image/webp';
   const bmp = await createImageBitmap(f);
@@ -1075,8 +1124,17 @@ const IC = {
   align: ico('<path d="M4 16 20 8"/><path d="M4 20h16"/>'),
   eye: ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   x: ico('<path d="M6 6l12 12M18 6 6 18"/>'),
-  img: ico('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>')
+  img: ico('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'),
+  norm: ico('<path d="M4 14v4M9 8v10M14 4v14M19 10v8"/>'),
+  hp: ico('<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h7"/>'),
+  blur: ico('<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'),
+  bw: ico('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M21 3v15a3 3 0 0 1-3 3H3z" fill="currentColor"/>'),
+  stab: ico('<circle cx="12" cy="12" r="3"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>'),
+  undo: ico('<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'),
+  expand: ico('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>'),
+  free: ico('<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/>')
 };
+const ratioIc = (w,h) => { const k=18/Math.max(w,h), rw=w*k, rh=h*k; return ico(`<rect x="${(12-rw/2).toFixed(1)}" y="${(12-rh/2).toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="2"/>`); };
 const ED = {
   it:null, v:null, raf:0, ro:null,
   fmt(t){ const d=Math.floor(t*10)/10, m=Math.floor(d/60); return String(m).padStart(2,'0')+':'+(d-m*60).toFixed(1).padStart(4,'0'); },
@@ -1146,18 +1204,19 @@ const ED = {
           </div>
         <div class="tpanel" id="pVol" hidden>
           <label><span class="row">Volume <b id="edVolV">100%</b></span><input type="range" id="edVol" min="0" max="150" value="100"></label>
-          <label class="chk"><input type="checkbox" data-e="norm"><span>Normalizar volume</span></label>
-          <label class="chk"><input type="checkbox" data-e="hp"><span>Reduzir ruído grave (vento, ronco)</span></label>
-          <p class="hint">Para ouvir o efeito, use Pré-visualizar resultado (Edição avançada).</p>
+          <div class="tset">
+            <label class="tbtn"><input type="checkbox" data-e="norm">${IC.norm}<span>Normalizar volume</span></label>
+            <label class="tbtn"><input type="checkbox" data-e="hp">${IC.hp}<span>Reduzir ruído grave</span></label></div>
+          <p class="hint">Normalizar deixa o volume uniforme. Reduzir ruído grave ajuda com vento e ronco. Para ouvir o efeito, use Pré-visualizar resultado (Edição avançada).</p>
         </div>
         ${isV?`<div class="tpanel" id="pCrop" hidden>
-          <div class="chips" role="group" aria-label="Proporção do quadro">
-            <button class="btn" data-ar="none" aria-pressed="true">Original</button><button class="btn" data-ar="free" aria-pressed="false">Livre</button>
-            <button class="btn" data-ar="1:1" aria-pressed="false">1:1</button><button class="btn" data-ar="4:5" aria-pressed="false">4:5</button>
-            <button class="btn" data-ar="9:16" aria-pressed="false">9:16</button><button class="btn" data-ar="16:9" aria-pressed="false">16:9</button></div>
-          <div class="chips" role="group" aria-label="Modo do enquadramento">
-            <button class="btn" data-mode="crop" aria-pressed="true" disabled>Cortar</button><button class="btn" data-mode="extend" aria-pressed="false" disabled>Estender</button></div>
-          <label class="chk" id="edBlurL" hidden><input type="checkbox" data-e="blur" checked><span>Fundo desfocado</span></label>
+          <div class="tset" role="group" aria-label="Proporção do quadro">
+            <button type="button" class="tbtn" data-ar="none" aria-pressed="true">${IC.img}<span>Original</span></button><button type="button" class="tbtn" data-ar="free" aria-pressed="false">${IC.free}<span>Livre</span></button>
+            <button type="button" class="tbtn" data-ar="1:1" aria-pressed="false">${ratioIc(1,1)}<span>1:1</span></button><button type="button" class="tbtn" data-ar="4:5" aria-pressed="false">${ratioIc(4,5)}<span>4:5</span></button>
+            <button type="button" class="tbtn" data-ar="9:16" aria-pressed="false">${ratioIc(9,16)}<span>9:16</span></button><button type="button" class="tbtn" data-ar="16:9" aria-pressed="false">${ratioIc(16,9)}<span>16:9</span></button></div>
+          <div class="tset" role="group" aria-label="Modo do enquadramento">
+            <button type="button" class="tbtn" data-mode="crop" aria-pressed="true" disabled>${IC.crop}<span>Cortar</span></button><button type="button" class="tbtn" data-mode="extend" aria-pressed="false" disabled>${IC.expand}<span>Estender</span></button>
+            <label class="tbtn" id="edBlurL" hidden><input type="checkbox" data-e="blur" checked>${IC.blur}<span>Fundo desfocado</span></label></div>
           <p class="hint">Cortar: arraste o retângulo sobre o vídeo. Estender: mantém o vídeo inteiro e preenche as bordas.</p>
         </div>`:''}
         <div id="edAdvG" style="display:contents" hidden>
@@ -1170,18 +1229,22 @@ const ED = {
           <label><span class="row">Brilho <b data-o="bri">100%</b></span><input type="range" min="50" max="150" value="100" data-a="bri"></label>
           <label><span class="row">Contraste <b data-o="con">100%</b></span><input type="range" min="50" max="150" value="100" data-a="con"></label>
           <label><span class="row">Saturação <b data-o="sat">100%</b></span><input type="range" min="0" max="200" value="100" data-a="sat"></label>
-          <div class="chips"><button class="btn" data-bw aria-pressed="false">Preto e branco</button><button class="btn" id="edFiltReset">Redefinir</button></div>
+          <div class="tset"><button type="button" class="tbtn" data-bw aria-pressed="false">${IC.bw}<span>Preto e branco</span></button><button type="button" class="tbtn" id="edFiltReset">${IC.undo}<span>Redefinir</span></button></div>
         </div>
         <div class="tpanel" id="pAlin" hidden>
           <label><span class="row">Inclinação <b data-o="tilt">0°</b></span><input type="range" min="-15" max="15" step=".5" value="0" data-a="tilt"></label>
-          <label class="chk"><input type="checkbox" data-a="stabOn"><span>Estabilizar automaticamente</span></label>
           <label><span class="row">Intensidade <b data-o="stab">50%</b></span><input type="range" min="10" max="100" step="5" value="50" data-a="stab" disabled></label>
-          <div class="chips"><button class="btn" id="edAlinReset">Redefinir</button></div>
-          <p class="hint">A inclinação aparece ao vivo; a estabilização, só em Pré-visualizar resultado. As duas ampliam levemente a imagem. Não vale para GIF.</p>
+          <div class="tset"><label class="tbtn"><input type="checkbox" data-a="stabOn">${IC.stab}<span>Estabilizar</span></label><button type="button" class="tbtn" id="edAlinReset">${IC.undo}<span>Redefinir</span></button></div>
+          <p class="hint">Estabilizar corrige tremidas sozinho. A inclinação aparece ao vivo; a estabilização, só em Pré-visualizar resultado. As duas ampliam levemente a imagem. Não vale para GIF.</p>
         </div>
-        <div class="tpanel" id="pSpd" hidden><div class="chips" role="group" aria-label="Velocidade">
-          <button class="btn" data-sp="0.5" aria-pressed="false">0,5x</button><button class="btn" data-sp="0.75" aria-pressed="false">0,75x</button><button class="btn" data-sp="1" aria-pressed="true">1x</button>
-          <button class="btn" data-sp="1.25" aria-pressed="false">1,25x</button><button class="btn" data-sp="1.5" aria-pressed="false">1,5x</button><button class="btn" data-sp="2" aria-pressed="false">2x</button></div>
+        <div class="tpanel" id="pSpd" hidden><div class="tset" role="group" aria-label="Velocidade">
+          <button type="button" class="tbtn num" data-sp="0.5" aria-pressed="false"><span>0,5x</span></button>
+          <button type="button" class="tbtn num" data-sp="0.75" aria-pressed="false"><span>0,75x</span></button>
+          <button type="button" class="tbtn num" data-sp="1" aria-pressed="true"><span>1x</span></button>
+          <button type="button" class="tbtn num" data-sp="1.25" aria-pressed="false"><span>1,25x</span></button>
+          <button type="button" class="tbtn num" data-sp="1.5" aria-pressed="false"><span>1,5x</span></button>
+          <button type="button" class="tbtn num" data-sp="2" aria-pressed="false"><span>2x</span></button>
+          </div>
           <p class="hint">Também muda a duração do arquivo convertido.</p></div>`:''}
         </div>
         </div>
