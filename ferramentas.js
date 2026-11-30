@@ -3,6 +3,7 @@
    pasta        : pasta da ferramenta (o hub abre pasta/index.html)
    entrada      : (opcional) outro arquivo de entrada dentro da pasta, se não for index.html
    estado       : "no_ar" | "teste" | "breve"  ("breve" deixa a seta desativada)
+   marcador     : (opcional) etiqueta no canto do card, ex.: "alpha" ou "em ajustes"; apague a linha para tirar
    descricao    : texto curto do card; use \n para quebrar a linha onde quiser
    cores        : [cor A, cor B] usadas nas manchas de cor do fundo da página
    gradiente    : fundo do card (CSS linear-gradient)
@@ -31,6 +32,7 @@ window.FERRAMENTAS = [
     bicho: "mico",
     pasta: "mimico/",
     estado: "teste",
+    marcador: "em ajustes",
     descricao: "Simule elementos e interfaces\npara usar nos seus designs.",
     cores: ["#ff9400", "#fdc300"],
     gradiente: "linear-gradient(39.93deg,#fdc300 8.3%,#ff9400 82.6%)",
@@ -44,6 +46,7 @@ window.FERRAMENTAS = [
     bicho: "sabiá",
     pasta: "sabia/",
     estado: "teste",
+    marcador: "alpha",
     descricao: "Ferramentas de I.A. que rodam\nno seu navegador",
     cores: ["#6249e2", "#90b9ff"],
     gradiente: "linear-gradient(1.36deg,#90b9ff 11.7%,#6249e2 95.1%)",

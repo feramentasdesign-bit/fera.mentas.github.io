@@ -67,6 +67,12 @@ h1{margin:0;font-size:clamp(1.7rem,6.6vw,2.6rem);line-height:1.08;font-weight:65
   font-size:clamp(12.5px,calc(var(--w)*.04646),28px);line-height:1.2;white-space:pre-line}
 .bicho{position:absolute;display:block;z-index:1;pointer-events:none;-webkit-user-drag:none}
 
+/* Marcador de estado ("alpha", "em ajustes"): etiqueta no canto de cima do card */
+.marca{position:absolute;z-index:3;top:calc(var(--w)*.022);right:calc(var(--w)*.034);
+  padding:calc(var(--w)*.0125) calc(var(--w)*.03);border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);
+  font-size:clamp(10.5px,calc(var(--w)*.0255),15px);font-weight:600;line-height:1;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(1,30,62,.12)}
+
 /* Seta horizontal em outline, abaixo do texto: só no card em foco */
 .go{position:absolute;z-index:6;top:calc(var(--w)*.46753);left:calc(50% - var(--w)*.09103);
   width:calc(var(--w)*.18205);height:calc(var(--w)*.06874);display:block;color:#fff;border-radius:999px;cursor:pointer;

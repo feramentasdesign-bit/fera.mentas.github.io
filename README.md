@@ -30,6 +30,8 @@ Substitua o arquivo em `assets/cards/` ou `assets/nomes/` (mantenha o nome do ar
 
 `estado: "no_ar" | "teste" | "breve"`. Em `"breve"` a seta do card fica desativada.
 
+Para a etiqueta no canto do card (ex.: "alpha", "em ajustes"), use `marcador: "texto"`. Apague a linha para tirar a etiqueta.
+
 ## Publicar
 
 No GitHub: Settings > Pages > Deploy from a branch > `main` / `(root)`. Todos os caminhos são relativos, então também funciona em `usuario.github.io/repositorio/`.

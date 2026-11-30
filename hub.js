@@ -31,7 +31,8 @@
     const card = el("article", "card");
     card.style.setProperty("--grad", t.gradiente);
     if (t.fundo) card.style.backgroundImage = `url("${t.fundo}")`;
-    card.setAttribute("aria-label", `${t.nome}, ${i + 1} de ${N}`);
+    const rotulo = t.marcador ? `${t.nome} (${t.marcador})` : t.nome;
+    card.setAttribute("aria-label", `${rotulo}, ${i + 1} de ${N}`);
 
     const face = el("div", "face");
 
@@ -63,16 +64,17 @@
     bicho.style.clipPath = `inset(${m.corte}% 0 0 0)`;
 
     face.append(titulo, desc, bicho);
+    if (t.marcador) face.append(el("span", "marca", t.marcador));
 
     let btn;
     if (t.estado === "breve") {
       btn = el("span", "go");
       btn.setAttribute("aria-disabled", "true");
-      btn.setAttribute("aria-label", `${t.nome}: em breve`);
+      btn.setAttribute("aria-label", `${rotulo}: em breve`);
     } else {
       btn = el("a", "go");
       btn.href = t.pasta + (t.entrada || "index.html");
-      btn.setAttribute("aria-label", `Abrir ${t.nome}`);
+      btn.setAttribute("aria-label", `Abrir ${rotulo}`);
     }
     btn.insertAdjacentHTML("beforeend", SETA);
 
@@ -136,7 +138,7 @@
       card.classList.toggle("on", k === i);
       if (btn.tagName === "A") btn.tabIndex = k === i ? 0 : -1;
     });
-    if (!first) live.textContent = `${t.nome}, ${i + 1} de ${N}`;
+    if (!first) live.textContent = `${t.marcador ? `${t.nome} (${t.marcador})` : t.nome}, ${i + 1} de ${N}`;
   }
 
   function tick(now) {
