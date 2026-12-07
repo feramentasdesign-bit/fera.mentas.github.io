@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sab.IA – Ferramentas de imagem com IA</title>
+<link rel="stylesheet" href="ui.css">
+<script src="../shell/shell.js" data-tool="sabia" defer></script>
+<style>#home{flex:1}</style>
+</head>
+<body>
+<main id="home"></main>
+<footer class="foot">Grátis, sem cadastro e feito para rodar no seu navegador.</footer>
+<script>
+/* o shell (defer) já existe quando o DOM termina de carregar */
+document.addEventListener("DOMContentLoaded",()=>{
+  const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  FeraShell.home(document.querySelector("#home"),{
+    nome:"Sab.IA",
+    sub:"Melhore, restaure e transforme suas imagens com IA, direto no navegador.",
+    funcoes:[
+      {id:"ampliar",nome:"Ampliar imagem",desc:"Aumente a resolução e refine os detalhes, com ajustes em tempo real.",href:"ampliar.html",icone:ic('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>')},
+      {id:"remover-fundo",nome:"Remover fundo",desc:"Recorte pessoas e objetos e salve em PNG transparente.",href:"remover-fundo.html",icone:ic('<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>')},
+      {id:"rostos",nome:"Restaurar rostos",desc:"Recupere rostos em fotos antigas ou borradas.",estado:"breve",icone:ic('<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>')},
+      {id:"ruido",nome:"Remover ruído",desc:"Limpe o grão e o ruído das suas fotos.",estado:"breve",icone:ic('<path d="M3 12h2l2-6 3 12 3-9 2 3h6"/>')},
+      {id:"colorir",nome:"Colorir fotos",desc:"Dê cor a fotos em preto e branco.",estado:"breve",icone:ic('<path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 10.7C21 6.4 17 3 12 3Z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>')},
+      {id:"apagar",nome:"Apagar objetos",desc:"Tire da foto o que não deveria estar nela.",estado:"breve",icone:ic('<path d="m7 21-4-4a2 2 0 0 1 0-2.8L14.2 3a2 2 0 0 1 2.8 0l4 4a2 2 0 0 1 0 2.8L10 21H7ZM14 7l6 6"/>')}
+    ]
+  });
+});
+</script>
+</body>
+</html>
