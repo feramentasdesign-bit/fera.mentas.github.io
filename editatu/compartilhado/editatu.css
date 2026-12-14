@@ -1,0 +1,171 @@
+/* Edi.Tatu — visual comum a todas as ferramentas (cores, botões, cartões, tela de soltar, rodapé). Ajustes de uma ferramenta ficam no CSS dela. */
+
+/* =========================================================
+   Edi.Tatu — visual flat e minimalista
+   Paleta (únicas cores do produto):
+   azul #091C35 · azul médio #838FAF · azul claro #C1C7D7 · gelo #EBEEF6 · verdes #81B33D → #A1C92B (gradiente horizontal) · branco #FFFFFF
+   ========================================================= */
+:root{
+  --azul:#091c35; --azul-medio:#838faf; --azul-claro:#c1c7d7; --gelo:#ebeef6; --branco:#ffffff;
+  /* os dois verdes da paleta: todo preenchimento verde é um gradiente linear horizontal de --g1 (esquerda) para --g2 (direita) */
+  --g1:#81b33d; --g2:#a1c92b;
+  --grad:linear-gradient(to right,var(--g1),var(--g2));
+  --verde-medio:color-mix(in srgb,var(--g1) 50%,var(--g2));          /* só para o que não aceita gradiente: seleção de texto, anéis finos, brilhos de fundo */
+  /* derivadas: só tom ou transparência das cores acima */
+  --apoio:color-mix(in srgb,var(--azul) 66%,var(--gelo));          /* texto de apoio legível (o azul médio puro é claro demais para texto) */
+  --grad-hover:linear-gradient(to right,color-mix(in srgb,var(--g1) 82%,var(--azul)),color-mix(in srgb,var(--g2) 82%,var(--azul)));
+  --tint-6:linear-gradient(to right,color-mix(in srgb,var(--g1) 6%,var(--branco)),color-mix(in srgb,var(--g2) 6%,var(--branco)));
+  --tint-16:linear-gradient(to right,color-mix(in srgb,var(--g1) 16%,var(--branco)),color-mix(in srgb,var(--g2) 16%,var(--branco)));
+  --tint-26:linear-gradient(to right,color-mix(in srgb,var(--g1) 26%,var(--branco)),color-mix(in srgb,var(--g2) 26%,var(--branco)));
+  --text:var(--azul); --muted:var(--apoio); --accent:var(--verde-medio); --wave:var(--apoio);
+  --col:clamp(320px,21vw,420px);
+  /* tamanho do texto das caixas de upload: igual na Home e nas páginas internas */
+  --drop-title:max(calc(36px * var(--k,.6)),17px);
+  --drop-hint:max(calc(28px * var(--k,.6)),14px);
+  --s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--h:44px;--r:14px;--rc:28px;--bar:0px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  /* vidro: tons e transparências das mesmas cores */
+  --vidro:color-mix(in srgb,var(--branco) 58%,transparent);
+  --vidro-forte:color-mix(in srgb,var(--branco) 82%,transparent);
+  --luz:color-mix(in srgb,var(--branco) 75%,transparent);            /* borda de luz fina das peças de vidro */
+  --repouso:0 1px 2px color-mix(in srgb,var(--azul) 6%,transparent),0 10px 28px -14px color-mix(in srgb,var(--azul) 22%,transparent);  /* cartões opacos: elevação suave, sem contorno */
+  --linha:color-mix(in srgb,var(--azul-claro) 50%,transparent);       /* divisórias finas */
+  --pino:0 2px 7px -1px color-mix(in srgb,var(--azul) 40%,transparent);  /* alças e marcadores */
+  --flutua:0 18px 40px -14px color-mix(in srgb,var(--azul) 32%,transparent),inset 0 1px 0 var(--luz);
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;background:var(--gelo)}
+html:has(#app:not([hidden])){overflow-y:scroll}
+body{min-height:100vh;display:flex;flex-direction:column;color:var(--azul);
+  background-color:var(--gelo);background-repeat:no-repeat;background-attachment:fixed;
+  background-image:
+    radial-gradient(44vw 40vh at 42% 16%,color-mix(in srgb,var(--branco) 92%,transparent),transparent),
+    radial-gradient(50vw 46vh at 0% 2%,color-mix(in srgb,var(--verde-medio) 20%,transparent),transparent),
+    radial-gradient(48vw 46vh at 100% 4%,color-mix(in srgb,var(--azul-claro) 42%,transparent),transparent),
+    radial-gradient(60vw 50vh at 80% 106%,color-mix(in srgb,var(--verde-medio) 13%,transparent),transparent);
+  -webkit-font-smoothing:antialiased;
+  font:15px/1.5 "Host Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+::selection{background:color-mix(in srgb,var(--verde-medio) 45%,transparent)}
+:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* movimento: --mv multiplica todo deslocamento/escala; com "reduzir movimento" ligado vira 0 (ficam só opacidade, cor e confirmações) */
+:root{--mv:1}
+@media (prefers-reduced-motion:reduce){:root{--mv:0}}
+@keyframes in{from{opacity:0;translate:0 calc(-4px * var(--mv))}}
+@keyframes rise{from{opacity:0;translate:0 calc(6px * var(--mv))}}
+@keyframes pop{from{opacity:0;scale:calc(1 - .3 * var(--mv))}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes nudge{40%{scale:calc(1 + .04 * var(--mv))}}
+@keyframes swap{from{opacity:0;translate:0 calc(3px * var(--mv))}}
+
+
+/* ---------- cartões, botões e campos ---------- */
+.card{background:var(--branco);border-radius:var(--rc);box-shadow:var(--repouso)}
+.btn{appearance:none;border:0;background:var(--gelo);color:var(--azul);font:inherit;font-weight:600;height:var(--h);padding:0 18px;border-radius:999px;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);white-space:nowrap;
+  transition:transform 160ms var(--ease),background-color 160ms}
+.btn.primary{background:var(--grad);color:var(--branco)}
+.btn[aria-pressed=true]{background:var(--tint-16);box-shadow:inset 0 0 0 1.5px var(--verde-medio)}
+.btn.sm{height:36px;padding:0 var(--s3);font-size:14px}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{flex:none}
+.btn.ghost{background:none;padding:0 var(--s2);text-decoration:underline;text-underline-offset:3px}
+.iconbtn{width:var(--h);padding:0}
+label{display:flex;flex-direction:column;gap:var(--s2);font-size:14px;color:var(--apoio)}
+label .row{display:flex;justify-content:space-between}
+label .row b{color:var(--azul);font-weight:600}
+select,input[type=text]{font:inherit;font-size:15px;color:var(--azul);background-color:var(--gelo);border:0;border-radius:var(--r);height:var(--h);padding:0 var(--s3);width:100%}
+select{appearance:none;padding-right:38px;background-repeat:no-repeat;background-position:right 14px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23091c35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+select option{color:var(--azul)}
+input[type=text]::placeholder{color:var(--apoio);opacity:.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:24px;background:transparent;cursor:pointer}
+input[type=range]{--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--grad) 0 0/var(--p) 100% no-repeat,var(--azul-claro)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--azul-claro)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--grad)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--branco);border:0;box-shadow:var(--pino);transition:scale 140ms var(--ease)}
+input[type=range]:active::-webkit-slider-thumb{scale:calc(1 + .15 * var(--mv))}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--branco);border:0;box-shadow:var(--pino);transition:scale 140ms var(--ease)}
+input[type=range]:active::-moz-range-thumb{scale:calc(1 + .15 * var(--mv))}
+input[type=range]:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13.5px;color:var(--apoio)}
+.meta{font-size:14px;color:var(--apoio)}
+.name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gain{background:var(--grad);color:var(--branco);font-weight:600;padding:1px 8px;border-radius:999px;font-size:13px}
+.gain.up{background:var(--azul-claro);color:var(--azul)}
+.err{color:var(--azul);font-weight:600}
+.err::before{content:"";display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v5.5M12 16.5v.01'/%3E%3C/svg%3E") center/contain no-repeat}
+.bar{height:8px;border-radius:99px;background:var(--gelo);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .25s}
+.switch{display:inline-flex;flex-direction:row;align-items:center;gap:10px;margin-left:auto;cursor:pointer;font-size:15px;font-weight:600;color:var(--azul);position:relative;height:var(--h)}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.trk{width:44px;height:26px;border-radius:999px;background:var(--azul-claro);position:relative;transition:background-color .2s;flex:none}
+.trk::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--branco);box-shadow:var(--pino);transition:transform .2s var(--ease)}
+.switch input:checked + .trk{background:var(--grad)}
+.switch input:checked + .trk::after{transform:translateX(18px)}
+.switch input:focus-visible + .trk{outline:2px solid var(--azul);outline-offset:2px}
+
+/* ---------- Home ---------- */
+.foot{position:relative;z-index:1;border-top:1px solid var(--linha);padding:var(--s3) var(--s6);color:var(--apoio);font-size:14px}
+
+/* área de soltar arquivos (Home e telas de trabalho) */
+.drop{background:var(--branco);box-shadow:var(--repouso);cursor:pointer;text-align:center;transition:background-color 160ms,box-shadow 160ms,scale 220ms var(--ease)}
+.drop b{display:block;font-size:var(--drop-title);font-weight:600;color:var(--azul);line-height:1.25}
+.drop span{display:block;color:var(--apoio);font-size:var(--drop-hint);margin-top:4px}
+.drop.over{background:var(--tint-16);box-shadow:inset 0 0 0 2px var(--verde-medio)}
+
+/* ---------- celular e telas estreitas ---------- */
+@media (pointer:coarse){:root{--h:44px}.btn.sm{height:40px}input[type=range]{min-height:32px}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.12s!important}}
+
+body.dragging .work-drop{background:var(--tint-16);box-shadow:inset 0 0 0 2px var(--verde-medio)}
+
+/* efeitos de passar o mouse: só para quem usa mouse (no toque eles "grudam") */
+@media (hover:hover){
+  .btn:hover{background:var(--azul-claro)}
+  .btn[aria-pressed=true]:hover{background:var(--tint-26)}
+  .btn.primary:hover{background:var(--grad-hover)}
+  .btn.ghost:hover{background:none;text-decoration-thickness:2px}
+  .tab:hover{background:var(--gelo)}
+  .tab[aria-selected=true]:hover{background:none}
+  .drop:hover{background:var(--tint-6)}
+  .item:hover{background:var(--gelo)}
+  .item:hover .thumb{background:var(--azul-claro)}
+  .tbtn:hover:not(:disabled){background:var(--azul-claro)}
+  .tbtn[aria-pressed=true]:hover:not(:disabled),.tbtn:has(input:checked):hover{background:var(--tint-26)}
+}
+
+/* ---------- vidro: só onde algo passa por trás (navegação e janelas) ---------- */
+.tabs,.float.card,.dock{
+  background:var(--vidro);
+  -webkit-backdrop-filter:blur(20px) saturate(1.15);backdrop-filter:blur(20px) saturate(1.15)}
+.float.card,.dock{background:var(--vidro-forte);-webkit-backdrop-filter:blur(28px) saturate(1.1);backdrop-filter:blur(28px) saturate(1.1)}
+.tabs{box-shadow:var(--repouso),inset 0 1px 0 var(--luz)}
+.float.card{box-shadow:var(--flutua)}
+.float.card.ask{z-index:80;box-shadow:var(--flutua),0 0 0 100vmax color-mix(in srgb,var(--azul) 40%,transparent)}
+.dock{box-shadow:0 -14px 32px -14px color-mix(in srgb,var(--azul) 26%,transparent),inset 0 1px 0 var(--luz)}
+/* sem suporte a vidro, ou com "reduzir transparência" ligado: peças sólidas */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tabs,.float.card,.dock{background:var(--branco)}
+}
+@media (prefers-reduced-transparency:reduce){
+  .tabs,.float.card,.dock{background:var(--branco);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* ---------- acabamento ---------- */
+.drop b,.panel h2,.gl{letter-spacing:-.02em;text-wrap:balance}
+.meta,.gain,.hint,.len,#estimate,#status,input[type=text],.name{font-variant-numeric:tabular-nums}
+html{scrollbar-color:var(--azul-claro) transparent}
+input,select{caret-color:var(--azul)}
+
+audio{border-radius:999px}
+
+
+/* troca de página com a mesma suavidade (Chrome e Edge) */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
