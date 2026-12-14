@@ -48,15 +48,15 @@ h1{margin:0;font-size:clamp(1.7rem,6.6vw,2.6rem);line-height:1.08;font-weight:65
 
 /* Card: moldura clara com uma peça de gradiente; logotipo e texto no alto, o bicho saindo por baixo.
    Medidas do desenho de 1920x1080 em fração da largura do card (w). */
-.card{--tx:0;--ty:0;--r:0;--ry:0;--s:1;--o:1;--v:0;--z:10;
+.card{--tx:0;--tz:0;--ry:0;--o:1;--v:0;--ang:90deg;--z:10;
   position:absolute;inset:0;isolation:isolate;border-radius:calc(var(--w)*.15356);
   background-color:#E8ECF6;background-size:100% 100%;
   box-shadow:0 18px 40px rgba(1,30,62,.14),inset 0 1px 0 rgba(255,255,255,.9);
-  transform:translate(calc(var(--tx)*var(--w)),calc(var(--ty)*var(--w))) rotate(calc(var(--r)*1deg)) rotateY(calc(var(--ry)*1deg)) scale(var(--s));
+  transform:translateX(calc(var(--tx)*var(--w))) translateZ(calc(var(--tz)*var(--w))) rotateY(calc(var(--ry)*1deg));
   transform-origin:50% 50%;backface-visibility:hidden;opacity:var(--o);z-index:var(--z);
   translate:0 var(--lift,0);transition:translate 200ms var(--ease);will-change:transform,opacity}
 .card:not(.on):hover{--lift:-8px}
-.card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:#fff;opacity:var(--v)}
+.card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;background:linear-gradient(var(--ang),rgba(1,30,62,.5),transparent);opacity:var(--v)}
 
 .face{position:absolute;inset:calc(var(--w)*.02802);overflow:hidden;border-radius:calc(var(--w)*.14039);background:var(--grad,#999)}
 .titulo{position:absolute;z-index:2;margin:0;left:0;right:0;top:calc(var(--w)*.09231);height:calc(var(--w)*.15904);
